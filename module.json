@@ -1,0 +1,10 @@
+{
+  "name": "Platform_Audit",
+  "id": "audit",
+  "version": "0.1.0",
+  "ports": {"api": 8190, "web": 5290},
+  "health": "/health",
+  "deps": "/v1/deps",
+  "contracts": "CONTRACTS.md",
+  "replay_entrypoints": []
+}

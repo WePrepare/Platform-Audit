@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform Audit</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1c2230;--mute:#6a7385;--line:#e2e6ee;--accent:#3b5bdb;
+--ok:#1f8f4e;--okbg:#e6f5ec;--bad:#c92a2a;--badbg:#fdeaea;--warn:#b26b00;--warnbg:#fff4de;--chip:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--panel:#1a1f2b;--ink:#e6e9f0;--mute:#8d96aa;--line:#2b3242;
+--accent:#7c93ff;--ok:#5ad08a;--okbg:#17301f;--bad:#ff7b7b;--badbg:#3a1c1c;--warn:#f0b04a;--warnbg:#3a2d12;--chip:#252c3b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,Segoe UI,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:16px;margin:0;margin-right:auto}
+input,button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:16px;padding:16px;max-width:1200px;margin:auto}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.trace{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.trace:last-child{border:0}.trace:hover,.trace.on{background:var(--chip)}
+.trace b{display:block}.mute{color:var(--mute);font-size:12px}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--chip);margin:2px 4px 2px 0}
+.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}.warn{background:var(--warnbg);color:var(--warn)}
+.head{padding:14px 16px;border-bottom:1px solid var(--line)}
+.rec{margin:12px 16px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}
+.rec.check.fail,.rec.event.error{border-left-color:var(--bad)}.rec.check.pass{border-left-color:var(--ok)}
+.rec.event{border-left-color:var(--mute)}.rec.event.warn{border-left-color:var(--warn)}.rec.llm_call{border-left-color:#9c36b5}
+.rec h3{margin:0 0 6px;font-size:14px}.kv{display:grid;grid-template-columns:130px 1fr;gap:2px 10px;margin:4px 0}
+.kv span:nth-child(odd){color:var(--mute)}code{background:var(--chip);padding:1px 5px;border-radius:4px;word-break:break-all}
+.empty{padding:40px;text-align:center;color:var(--mute)}.err{color:var(--bad);padding:8px 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Platform Audit</h1>
+  <label class="mute">Service token <input id="tok" type="password" placeholder="AUDIT_SERVICE_TOKEN" size="22"></label>
+  <button id="go">Load</button>
+</header>
+<div id="err" class="err"></div>
+<main>
+  <section class="panel" id="list"><div class="empty">Enter the token and press Load.</div></section>
+  <section class="panel" id="detail"><div class="empty">Pick a session on the left.</div></section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const j = v => esc(typeof v === "string" ? v : JSON.stringify(v));
+const get = (k, d) => { try { return sessionStorage.getItem(k) ?? d; } catch { return d; } };
+const put = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
+
+async function api(path) {
+  const r = await fetch(path, {headers: {"X-Service-Token": $("#tok").value}});
+  if (!r.ok) throw new Error(path + " -> " + r.status + (r.status === 401 ? " (wrong token)" : ""));
+  return r.json();
+}
+const when = t => t ? new Date(t).toLocaleString() : "-";
+const kv = (k, v) => v === undefined || v === null || v === "" ? "" : `<div class="kv"><span>${esc(k)}</span><span>${v}</span></div>`;
+
+async function loadList() {
+  $("#err").textContent = "";
+  try {
+    put("tok", $("#tok").value);
+    const ts = await api("/v1/traces");
+    $("#list").innerHTML = ts.length ? ts.map(t => `
+      <div class="trace" data-id="${esc(t.trace_id)}">
+        <b>${esc(t.kind)} <span class="mute">${esc(t.session_ref || t.trace_id.slice(0, 8))}</span></b>
+        <span class="chip ${t.status === "ok" ? "ok" : t.status === "error" ? "bad" : "warn"}">${esc(t.status)}</span>
+        <span class="chip">${t.decisions} decisions</span>
+        ${t.failed_checks ? `<span class="chip bad">${t.failed_checks} failed check${t.failed_checks > 1 ? "s" : ""}</span>` : ""}
+        <div class="mute">${esc(when(t.started_at || t.created_at))} &middot; who: ${esc(t.subject_pseudo_id || "unknown")}</div>
+      </div>`).join("") : `<div class="empty">No sessions yet.</div>`;
+    document.querySelectorAll(".trace").forEach(e => e.onclick = () => open(e));
+  } catch (e) { $("#err").textContent = e.message; }
+}
+
+async function open(el) {
+  document.querySelectorAll(".trace").forEach(x => x.classList.toggle("on", x === el));
+  try {
+    const t = await api("/v1/traces/" + encodeURIComponent(el.dataset.id));
+    const intact = !t.chain_breaks.length;
+    $("#detail").innerHTML = `
+      <div class="head"><b>${esc(t.kind)}</b> <span class="mute">${esc(t.trace_id)}</span><br>
+        <span class="chip ${intact ? "ok" : "bad"}">${intact ? "&#10003; ledger intact" : "&#9888; TAMPERED: " + t.chain_breaks.length + " break(s)"}</span>
+        <span class="chip">${esc(t.env)}</span><span class="chip">${t.records.length} records</span>
+        <span class="chip">built: ${j(t.build_manifest)}</span></div>` + t.records.map(rec).join("");
+  } catch (e) { $("#err").textContent = e.message; }
+}
+
+function rec(r) {
+  const h = `<span class="mute"> #${r.seq} &middot; <code>${esc(r.hash.slice(0, 10))}</code></span>`;
+  if (r.record === "decision") {
+    const c = r.chosen || {}, ra = r.rationale || {}, i = r.inputs || {};
+    return `<div class="rec decision"><h3>Decision: ${esc(r.name)}${h}</h3>
+      ${kv("Chose", `<b>${j(c.value)}</b> <span class="chip">${esc(c.method)}</span>${c.confidence != null ? `<span class="chip">confidence ${c.confidence}</span>` : ""}`)}
+      ${kv("Because", (ra.rules_fired || []).map(x => `<span class="chip">${esc(x)}</span>`).join(""))}
+      ${kv("Looked at", j(i.summary || {}))}
+      ${kv("Rejected", (r.alternatives || []).map(a => `<div><code>${j(a.option)}</code> &mdash; ${esc(a.rejected_because)}</div>`).join(""))}
+      ${kv("Evidence", (r.evidence || []).map(e => `<code>${j(e)}</code>`).join(" "))}
+      ${kv("Output", r.output_ref ? j(r.output_ref) : "")}
+      ${kv("Versions", [r.code_version && "code " + r.code_version, r.rubric_version && "rubric " + r.rubric_version, r.model, r.prompt_hash && "prompt " + r.prompt_hash].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join(""))}
+      ${kv("Took", r.cost && r.cost.latency_ms != null ? r.cost.latency_ms + " ms" : "")}
+      ${ra.error ? kv("Error", `<span class="chip bad">${esc(ra.error)}</span>`) : ""}</div>`;
+  }
+  if (r.record === "llm_call") {
+    const v = r.validation || {};
+    return `<div class="rec llm_call"><h3>Model call: ${esc(r.purpose)}${h}</h3>
+      ${kv("Model", esc(r.provider + " / " + r.model))}
+      ${kv("Tokens", `${r.tokens_in ?? "?"} in / ${r.tokens_out ?? "?"} out &middot; ${r.latency_ms} ms`)}
+      ${kv("Checks", Object.entries(v).map(([k, x]) => `<span class="chip ${x ? "ok" : "bad"}">${esc(k)}: ${x}</span>`).join(""))}
+      ${kv("Order seed", esc(r.dimension_order_seed))}${kv("Request hash", `<code>${esc(r.request_hash.slice(0, 16))}</code>`)}
+      ${r.error ? kv("Error", `<span class="chip bad">${esc(r.error)}</span>`) : ""}</div>`;
+  }
+  if (r.record === "check") {
+    return `<div class="rec check ${r.ok ? "pass" : "fail"}"><h3>Check ${r.ok ? "passed" : "FAILED"}: ${esc(r.name)}${h}</h3>
+      <span class="chip ${r.ok ? "ok" : "bad"}">${esc(r.severity)}</span>${Object.keys(r.detail || {}).length ? `<code>${j(r.detail)}</code>` : ""}</div>`;
+  }
+  return `<div class="rec event ${esc(r.level)}"><h3>${esc(r.type)}: ${esc(r.name)}${h}</h3>
+    <span class="chip ${r.level === "error" ? "bad" : r.level === "warn" ? "warn" : ""}">${esc(r.level)}</span>
+    ${r.duration_ms != null ? `<span class="chip">${r.duration_ms} ms</span>` : ""}${Object.keys(r.attrs || {}).length ? `<code>${j(r.attrs)}</code>` : ""}</div>`;
+}
+
+$("#tok").value = get("tok", "");
+$("#go").onclick = loadList;
+$("#tok").addEventListener("keydown", e => e.key === "Enter" && loadList());
+if ($("#tok").value) loadList();
+</script>
+</body>
+</html>

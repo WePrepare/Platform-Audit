@@ -1,0 +1,1 @@
+{"schema_version":"1","issue_id":"i-1","severity":"P1","rule_id":"EVIDENCE.span_mismatch","trace_id":"t-1","decision_id":"d-2","module":"M13","first_seen":"2026-11-03T10:05:00+00:00","last_seen":"2026-11-03T10:05:00+00:00","count":1,"status":"open","assignee":null,"notes":"","fix_commit":null}

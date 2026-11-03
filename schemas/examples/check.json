@@ -1,0 +1,1 @@
+{"record":"check","schema_version":"1","check_id":"k-1","trace_id":"t-1","span_id":"s-1","module":"M13","ts":"2026-11-03T10:00:04+00:00","name":"m13.score_has_evidence","ok":false,"severity":"P1","detail":{"score_id":"sc-9"}}

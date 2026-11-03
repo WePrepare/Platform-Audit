@@ -1,0 +1,1 @@
+{"record":"event","schema_version":"1","event_id":"e-1","trace_id":"t-1","span_id":"s-1","parent_span_id":null,"module":"M06","ts":"2026-11-03T10:00:01+00:00","level":"info","type":"module_call","name":"M05.next_question","attrs":{"status":200},"duration_ms":41.5}

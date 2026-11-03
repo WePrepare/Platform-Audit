@@ -1,0 +1,13 @@
+[project]
+name = "mnemos-audit"
+version = "0.1.0"
+description = "Decision-ledger SDK for the MNEMOS-PREP platform (never raises into host code)"
+requires-python = ">=3.11"
+dependencies = []  # stdlib only
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["mnemos_audit"]

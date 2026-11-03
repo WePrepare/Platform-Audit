@@ -1,0 +1,80 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "check_id": {
+      "title": "Check Id",
+      "type": "string"
+    },
+    "detail": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Detail",
+      "type": "object"
+    },
+    "module": {
+      "title": "Module",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "record": {
+      "const": "check",
+      "default": "check",
+      "title": "Record",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1",
+      "pattern": "^1(\\.\\d+)*$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "default": "P2",
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "span_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Span Id"
+    },
+    "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "ts": {
+      "title": "Ts",
+      "type": "string"
+    }
+  },
+  "required": [
+    "check_id",
+    "trace_id",
+    "module",
+    "ts",
+    "name",
+    "ok"
+  ],
+  "title": "Check",
+  "type": "object"
+}

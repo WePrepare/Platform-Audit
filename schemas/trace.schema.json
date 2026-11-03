@@ -1,0 +1,107 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "build_manifest": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Build Manifest",
+      "type": "object"
+    },
+    "ended_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ended At"
+    },
+    "env": {
+      "default": "dev",
+      "title": "Env",
+      "type": "string"
+    },
+    "kind": {
+      "default": "unknown",
+      "title": "Kind",
+      "type": "string"
+    },
+    "record": {
+      "const": "trace",
+      "default": "trace",
+      "title": "Record",
+      "type": "string"
+    },
+    "root_module": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Root Module"
+    },
+    "schema_version": {
+      "default": "1",
+      "pattern": "^1(\\.\\d+)*$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Session Ref"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Started At"
+    },
+    "status": {
+      "default": "running",
+      "title": "Status",
+      "type": "string"
+    },
+    "subject_pseudo_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subject Pseudo Id"
+    },
+    "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "trace_id"
+  ],
+  "title": "Trace",
+  "type": "object"
+}

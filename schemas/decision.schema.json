@@ -1,0 +1,379 @@
+{
+  "$defs": {
+    "Alternative": {
+      "additionalProperties": true,
+      "properties": {
+        "option": {
+          "title": "Option"
+        },
+        "rejected_because": {
+          "default": "",
+          "title": "Rejected Because",
+          "type": "string"
+        },
+        "score": {
+          "default": null,
+          "title": "Score"
+        }
+      },
+      "required": [
+        "option"
+      ],
+      "title": "Alternative",
+      "type": "object"
+    },
+    "Chosen": {
+      "additionalProperties": true,
+      "properties": {
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "method": {
+          "default": "rule",
+          "enum": [
+            "rule",
+            "model",
+            "ensemble",
+            "human"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "value": {
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "title": "Chosen",
+      "type": "object"
+    },
+    "Cost": {
+      "additionalProperties": true,
+      "properties": {
+        "latency_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Ms"
+        },
+        "tokens_in": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens In"
+        },
+        "tokens_out": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens Out"
+        },
+        "usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Usd"
+        }
+      },
+      "title": "Cost",
+      "type": "object"
+    },
+    "Inputs": {
+      "additionalProperties": true,
+      "properties": {
+        "refs": {
+          "default": [],
+          "items": {},
+          "title": "Refs",
+          "type": "array"
+        },
+        "snapshot_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot Sha256"
+        },
+        "snapshot_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot Uri"
+        },
+        "summary": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Summary",
+          "type": "object"
+        }
+      },
+      "title": "Inputs",
+      "type": "object"
+    },
+    "Rationale": {
+      "additionalProperties": true,
+      "properties": {
+        "factors": {
+          "default": [],
+          "items": {},
+          "title": "Factors",
+          "type": "array"
+        },
+        "free_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Free Text"
+        },
+        "rules_fired": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules Fired",
+          "type": "array"
+        }
+      },
+      "title": "Rationale",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "alternatives": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Alternative"
+      },
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "chosen": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Chosen"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "code_version": {
+      "title": "Code Version",
+      "type": "string"
+    },
+    "config_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Config Hash"
+    },
+    "cost": {
+      "$ref": "#/$defs/Cost",
+      "default": {
+        "latency_ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "usd": null
+      }
+    },
+    "decided_at": {
+      "title": "Decided At",
+      "type": "string"
+    },
+    "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "inputs": {
+      "$ref": "#/$defs/Inputs",
+      "default": {
+        "refs": [],
+        "snapshot_sha256": null,
+        "snapshot_uri": null,
+        "summary": {}
+      }
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "module": {
+      "title": "Module",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "outcome": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "accepted",
+        "overridden",
+        "disputed",
+        "retracted"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "output_ref": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Ref"
+    },
+    "prompt_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Hash"
+    },
+    "rationale": {
+      "$ref": "#/$defs/Rationale",
+      "default": {
+        "factors": [],
+        "free_text": null,
+        "rules_fired": []
+      }
+    },
+    "record": {
+      "const": "decision",
+      "default": "decision",
+      "title": "Record",
+      "type": "string"
+    },
+    "rubric_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rubric Version"
+    },
+    "schema_version": {
+      "default": "1",
+      "pattern": "^1(\\.\\d+)*$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "span_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Span Id"
+    },
+    "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_id",
+    "trace_id",
+    "module",
+    "name",
+    "decided_at",
+    "code_version"
+  ],
+  "title": "DecisionRecord",
+  "type": "object"
+}

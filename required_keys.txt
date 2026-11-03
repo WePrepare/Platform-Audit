@@ -1,0 +1,3 @@
+# names only, never values
+AUDIT_SERVICE_TOKEN
+AUDIT_PSEUDO_KEY

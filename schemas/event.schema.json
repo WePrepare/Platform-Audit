@@ -1,0 +1,114 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "attrs": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Attrs",
+      "type": "object"
+    },
+    "duration_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration Ms"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "level": {
+      "default": "info",
+      "enum": [
+        "debug",
+        "info",
+        "warn",
+        "error"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "module": {
+      "title": "Module",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "parent_span_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Span Id"
+    },
+    "record": {
+      "const": "event",
+      "default": "event",
+      "title": "Record",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1",
+      "pattern": "^1(\\.\\d+)*$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "span_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Span Id"
+    },
+    "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "ts": {
+      "title": "Ts",
+      "type": "string"
+    },
+    "type": {
+      "default": "state_transition",
+      "enum": [
+        "module_call",
+        "http",
+        "db",
+        "degradation",
+        "error",
+        "user_action",
+        "state_transition",
+        "timer"
+      ],
+      "title": "Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "trace_id",
+    "module",
+    "ts",
+    "name"
+  ],
+  "title": "Event",
+  "type": "object"
+}
