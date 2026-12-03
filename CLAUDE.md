@@ -1,6 +1,6 @@
 # CLAUDE.md: Platform_Audit
 
-Decision ledger + eval/replay/detection for the MNEMOS-PREP AI Interviewer. Full design: `plan_in_depth/Platform_Audit_SPEC.md`. Contracts: `CONTRACTS.md`.
+Decision ledger + eval/replay/detection for the WePrepare AI Interviewer. Full design: `plan_in_depth/Platform_Audit_SPEC.md`. Contracts: `CONTRACTS.md`.
 
 **Status:** A0 (contracts) + A1 (SDK, spool, ingest, hash chain) done. A2+ not started (no UI, invariants, replay, goldens, detection).
 

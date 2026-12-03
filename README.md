@@ -1,6 +1,6 @@
 ﻿# Platform_Audit (A0 + A1)
 
-Decision ledger for the MNEMOS-PREP platform: modules record *decisions* (inputs, alternatives,
+Decision ledger for the WePrepare platform: modules record *decisions* (inputs, alternatives,
 rationale, versions, evidence) through the `mnemos_audit` SDK; a small service stores them in an
 append-only, per-trace hash-chained ledger. Spec + as-built: `plan_in_depth/Platform_Audit_SPEC.md`. Agent notes: `CLAUDE.md`.
 
