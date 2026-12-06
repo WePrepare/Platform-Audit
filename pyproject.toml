@@ -1,3 +1,10 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []  # app is run from source; this file only declares dependencies
+
 [project]
 name = "platform-audit"
 version = "0.1.0"
@@ -5,7 +12,7 @@ requires-python = ">=3.11"
 dependencies = ["fastapi", "uvicorn", "sqlmodel", "pydantic>=2"]
 
 [project.optional-dependencies]
-dev = ["pytest", "httpx", "ruff"]
+dev = ["pytest", "pytest-cov", "httpx", "ruff", "pip-audit", "pre-commit"]
 
 [tool.pytest.ini_options]
 pythonpath = ["Backend", "sdk/python"]
@@ -16,3 +23,6 @@ line-length = 110
 target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
+
+[tool.coverage.run]
+source = ["Backend/backend_AUDIT", "sdk/python/mnemos_audit"]

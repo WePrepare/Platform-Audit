@@ -5,3 +5,10 @@ __pycache__/
 *.db
 *.db-*
 .audit_spool/
+
+.venv/
+.demo_spool/
+.m06_spool/
+.coverage
+coverage.xml
+*.egg-info/
