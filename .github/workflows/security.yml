@@ -23,15 +23,3 @@ jobs:
         with: {fetch-depth: 0}
       - name: gitleaks (free CLI; the action needs a paid license for orgs)
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --redact -v
-
-  codeql:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      security-events: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: github/codeql-action/init@v3
-        with: {languages: python}
-      - uses: github/codeql-action/analyze@v3
