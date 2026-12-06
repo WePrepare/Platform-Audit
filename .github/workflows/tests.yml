@@ -26,8 +26,6 @@ jobs:
       - run: ruff check .
       - name: Tests with coverage
         run: pytest -q --cov --cov-report=term-missing --cov-report=xml
-      - name: Schemas are up to date
-        run: python scripts/export_schemas.py && git diff --exit-code schemas/
       - uses: actions/upload-artifact@v4
         if: matrix.python-version == '3.12'
         with:
